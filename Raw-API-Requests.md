@@ -237,3 +237,80 @@ content-length: 747
   ]
 }
 ```
+
+### Load User Settings
+
+Mainly useful to get the users language settings for each shopping list and the default shopping list
+
+```
+GET https://api.getbring.com/rest/bringusersettings/{user_uuid} HTTP/2.0
+accept: application/json
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-uuid: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer
+accept-encoding: gzip
+content-length: 0
+
+
+
+HTTP/2.0 200 
+date: Tue, 13 Feb 2024 17:54:44 GMT
+content-type: application/json
+server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
+vary: Origin,Accept-Encoding
+x-amzn-trace-id: Root=xxx;
+etag: "1869308102-gzip"
+cache-control: no-transform
+content-length: 2796
+
+{
+    "usersettings": [
+      { "key": "autoPush", "value": "ON" },
+      { "key": "purchaseStyle", "value": "grouped" },
+      { "key": "premiumHideSponsoredCategories", "value": "OFF" },
+      { "key": "premiumHideInspirationsBadge", "value": "OFF" },
+      { "key": "premiumHideOffersBadge", "value": "OFF" },
+      { "key": "premiumHideOffersOnMain", "value": "OFF" },
+      {
+        "key": "defaultListUUID",
+        "value": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx"
+      },
+      { "key": "discountActivatorOnMainEnabled", "value": "OFF" },
+      { "key": "onboardClient", "value": "android" }
+    ],
+    "userlistsettings": [
+      {
+        "listUuid": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx",
+        "usersettings": [
+          {
+            "key": "listSectionOrder",
+            "value": "[\"Früchte & Gemüse\",\"Brot & Gebäck\",\"Milch & Käse\",\"Fleisch & Fisch\",\"Zutaten & Gewürze\",\"Fertig- & Tiefkühlprodukte\",\"Getreideprodukte\",\"Snacks & Süsswaren\",\"Getränke & Tabak\",\"Haushalt & Gesundheit\",\"Pflege & Gesundheit\",\"Tierbedarf\",\"Baumarkt & Garten\",\"Eigene Artikel\"]"
+          },
+          { "key": "listArticleLanguage", "value": "de-DE" }
+        ]
+      },
+      {
+        "listUuid": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx",
+        "usersettings": [
+          { "key": "listArticleLanguage", "value": "de-DE" },
+          {
+            "key": "listSectionOrder",
+            "value": "[\"Früchte & Gemüse\",\"Brot & Gebäck\",\"Milch & Käse\",\"Fleisch & Fisch\",\"Zutaten & Gewürze\",\"Fertig- & Tiefkühlprodukte\",\"Getreideprodukte\",\"Snacks & Süsswaren\",\"Getränke & Tabak\",\"Haushalt & Gesundheit\",\"Pflege & Gesundheit\",\"Tierbedarf\",\"Baumarkt & Garten\",\"Eigene Artikel\"]"
+          }
+        ]
+      }
+    ]
+  }
+  
+  
+```
