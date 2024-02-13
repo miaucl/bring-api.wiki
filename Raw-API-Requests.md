@@ -26,7 +26,7 @@ accept-encoding: gzip
 grant_type=refresh_token&refresh_token=xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 HTTP/2.0 200
-date: Fri, 02 Feb 2024 01:43:17 GMT
+date: 
 content-type: application/json
 server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
 vary: Origin,Accept-Encoding
@@ -133,7 +133,7 @@ content-length: 0
 
 
 HTTP/2.0 200 
-date: Tue, 13 Feb 2024 17:34:42 GMT
+date: 
 content-type: application/json
 server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
 vary: Origin,Accept-Encoding
@@ -189,7 +189,7 @@ content-length: 0
 
 
 HTTP/2.0 200 
-date: Tue, 13 Feb 2024 17:46:38 GMT
+date: 
 content-type: application/json
 server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
 vary: Origin,Accept-Encoding
@@ -264,7 +264,7 @@ content-length: 0
 
 
 HTTP/2.0 200 
-date: Tue, 13 Feb 2024 17:54:44 GMT
+date: 
 content-type: application/json
 server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
 vary: Origin,Accept-Encoding
@@ -313,4 +313,40 @@ content-length: 2796
   }
   
   
+```
+
+###  Check if user exists
+
+Checks if user exists. This Endpoint is used by the android app
+
+Returns Status 200 OK if user exists, Status 404 Not found if user does not exist and 400 Bad Request if the mail is malformed/invalid (this endpoint is not usable under /rest/v2/)
+
+This Endpoint is similar to Endpoint used in the WebApp https://api.getbring.com/rest/v2/bringauth/checkemail which returns the Answers as JSON instead of HTTP status codes. 
+
+```
+GET https://api.getbring.com/rest/bringusers?email={mail} HTTP/2.0
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-country: DE
+accept-language: de-DE
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+accept-encoding: gzip
+content-length: 0
+
+
+
+HTTP/2.0 200 
+date: 
+content-type: application/json
+content-length: 0
+server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
+vary: Origin,Accept-Encoding
+x-amzn-trace-id: Root=xxx;
+
 ```
