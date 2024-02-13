@@ -14,7 +14,7 @@ x-bring-application: bring
 x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
 x-bring-client-timezone: Europe/Berlin
 user-agent: Bring!/4.57.0 (ch.publisheria.bring; versionCode:303480392; build:196; android 33) okhttp/4.9.1
-x-bring-user-uuid: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+x-bring-user-uuid: {user_uuid}
 x-bring-user-ad-tracking-enabled: true
 x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 x-bring-country: DE
@@ -52,7 +52,7 @@ x-bring-application: bring
 x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
 x-bring-client-timezone: Europe/Berlin
 user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
-x-bring-user-uuid: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
 x-bring-country: DE
 accept-language: de-DE
 x-bring-user-ad-tracking-enabled: true
@@ -121,7 +121,7 @@ x-bring-application: bring
 x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
 x-bring-client-timezone: Europe/Berlin
 user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
-x-bring-user-uuid: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
 x-bring-user-ad-tracking-enabled: true
 x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
 x-bring-country: DE
@@ -177,7 +177,7 @@ x-bring-application: bring
 x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
 x-bring-client-timezone: Europe/Berlin
 user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
-x-bring-user-uuid: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
 x-bring-user-ad-tracking-enabled: true
 x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
 x-bring-country: DE
@@ -252,7 +252,7 @@ x-bring-application: bring
 x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
 x-bring-client-timezone: Europe/Berlin
 user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
-x-bring-user-uuid: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
 x-bring-user-ad-tracking-enabled: true
 x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
 x-bring-country: DE
@@ -349,4 +349,247 @@ server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
 vary: Origin,Accept-Encoding
 x-amzn-trace-id: Root=xxx;
 
+```
+
+### Create a new list
+
+Returns the list uuid of the newly created list
+
+```
+POST https://api.getbring.com/rest/bringusers/{user_uuid}/lists HTTP/2.0
+accept: application/json
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer
+content-type: application/x-www-form-urlencoded
+content-length: 50
+accept-encoding: gzip
+
+name=list name
+theme=ch.publisheria.bring.theme.grocery
+
+HTTP/2.0 200 
+date: 
+content-type: application/json
+server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
+vary: Origin,Accept-Encoding
+x-amzn-trace-id: Root=xx;
+content-length: 56
+
+{"bringListUUID":"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx"}
+```
+
+### Change name and theme of a list
+```
+POST https://api.getbring.com/rest/bringlists/{list_uuid} HTTP/2.0
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer
+content-type: application/x-www-form-urlencoded
+content-length: 47
+accept-encoding: gzip
+
+name=test
+theme=ch.publisheria.bring.theme.home
+
+HTTP/2.0 200 
+date: 
+content-type: application/json
+content-length: 0
+server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
+vary: Origin,Accept-Encoding
+x-amzn-trace-id: Root=xxx;
+```
+
+
+
+### Set or change list article language
+
+This sets the locale of a list. 
+
+```
+POST https://api.getbring.com/rest/bringusersettings/{user_uuid}/{list_uuid}/listArticleLanguage HTTP/2.0
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer 
+content-type: application/x-www-form-urlencoded
+content-length: 11
+accept-encoding: gzip
+
+value=de-DE
+
+HTTP/2.0 200 
+date: 
+content-type: application/json
+content-length: 0
+server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
+vary: Origin,Accept-Encoding
+x-amzn-trace-id: Root=xxx;
+
+
+```
+
+
+### Set or change list section order
+
+```
+POST https://api.getbring.com/rest/bringusersettings/{user_uuid}/{list_uuid}/listSectionOrder HTTP/2.0
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer
+content-type: application/x-www-form-urlencoded
+content-length: 473
+accept-encoding: gzip
+
+value: ["Früchte & Gemüse","Brot & Gebäck","Milch & Käse","Fleisch & Fisch","Zutaten & Gewürze","Fertig- & Tiefkühlprodukte","Getreideprodukte","Snacks & Süsswaren","Getränke & Tabak","Haushalt & Gesundheit","Pflege & Gesundheit","Tierbedarf","Baumarkt & Garten","Eigene Artikel"]
+
+HTTP/2.0 200 
+date: 
+content-type: application/json
+content-length: 0
+server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
+vary: Origin,Accept-Encoding
+x-amzn-trace-id: Root=xxx;
+
+```
+
+### User Profile pictures
+
+URL of a users profile picture. Can be accessed with their public uuid. Can be accessed without authentication or any special headers set.
+
+```
+GET https://api.getbring.com/rest/v2/bringusers/profilepictures/{public_uuid} HTTP/2.0
+
+```
+
+
+### Send invitations by mail
+
+```
+POST https://api.getbring.com/rest/invitations HTTP/2.0
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer
+content-type: application/x-www-form-urlencoded
+content-length: 130
+accept-encoding: gzip
+
+bringListUUID={list_uuid}
+fromEmail={sender_mail}
+toEmail={recipient_mail}
+source=LIST_MEMBERS
+
+HTTP/2.0 201 
+date: Tue, 13 Feb 2024 19:41:11 GMT
+content-length: 0
+location: https://api.getbring.com/rest/invitations/4b7be6ee-e384-48df-98de-f8b79faa1b11
+server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
+vary: Origin,Accept-Encoding
+x-amzn-trace-id: Root=xxx;
+
+```
+
+### Show pending or accepted invitations for a list
+
+```
+GET https://api.getbring.com/rest/bringlists/{list_uuid}/invitations HTTP/2.0
+accept: application/json
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer
+accept-encoding: gzip
+content-length: 0
+
+
+
+HTTP/2.0 200 
+date: 
+content-type: application/json
+server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
+vary: Origin,Accept-Encoding
+x-amzn-trace-id: Root=xxx;
+content-length: 264
+
+{
+    "invitations": [
+        {
+            "bringListUuid": "{list_uuid}",
+            "fromEmail": "{sender_mail}",
+            "listName": "{list_name}",
+            "listTheme": "ch.publisheria.bring.theme.home",
+            "state": "PENDING",
+            "toEmail": "{recipient_mail}",
+            "uuid": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx"
+        },
+        {
+            "bringListUuid": "{list_uuid}",
+            "fromEmail": "{sender_mail}",
+            "listName": "{list_name}",
+            "listTheme": "ch.publisheria.bring.theme.office",
+            "state": "ACCEPTED",
+            "toEmail": "{recipient_mail}",
+            "uuid": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx"
+        }
+    ]
+}
 ```
