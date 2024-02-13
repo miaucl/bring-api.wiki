@@ -493,6 +493,45 @@ x-amzn-trace-id: Root=xxx;
 
 ```
 
+### Delete or leave a list
+
+Deletes a list or if it is a shared list, leaves the list. Other users will then still have access to the list.
+
+Returns the list uuid of the default list as the Android client then jumps to that list
+
+```
+DELETE https://api.getbring.com/rest/bringlists/{list_uuid}/users/{user_uuid} HTTP/2.0
+accept: application/json
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer
+accept-encoding: gzip
+content-length: 0
+
+
+
+HTTP/2.0 200 
+date: 
+content-type: application/json
+server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
+vary: Origin,Accept-Encoding
+x-amzn-trace-id: Root=xxx;
+content-length: 56
+
+{"bringListUUID":"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx"}
+```
+
+
 ### User Profile pictures
 
 URL of a users profile picture. Can be accessed with their public uuid. Can be accessed without authentication or any special headers set.
@@ -579,7 +618,7 @@ content-length: 264
             "listTheme": "ch.publisheria.bring.theme.home",
             "state": "PENDING",
             "toEmail": "{recipient_mail}",
-            "uuid": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx"
+            "uuid": "{invitation_uuid}"
         },
         {
             "bringListUuid": "{list_uuid}",
@@ -588,8 +627,74 @@ content-length: 264
             "listTheme": "ch.publisheria.bring.theme.office",
             "state": "ACCEPTED",
             "toEmail": "{recipient_mail}",
-            "uuid": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx"
+            "uuid": "{invitation_uuid}"
         }
     ]
 }
 ```
+
+### Check for pending invitations from other users
+
+The Bring client constantly checks this endpoint for received invitations (besides also getting an e-mail) and displays then a message with accept and decline buttons.
+
+
+```
+GET https://api.getbring.com/rest/invitations?email={user_mail} HTTP/2.0
+accept: application/json
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer
+accept-encoding: gzip
+content-length: 0
+
+
+
+HTTP/2.0 200 
+date: 
+content-type: application/json
+server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
+vary: Origin,Accept-Encoding
+x-amzn-trace-id: Root=xxx;
+content-length: 246
+
+{
+    "bringListUuid": "{list_uuid}",
+    "fromEmail": "{sender_mail}",
+    "listName": "{list_name}",
+    "listTheme": "ch.publisheria.bring.theme.home",
+    "state": "PENDING",
+    "toEmail": "{recipient_mail}",
+    "uuid": "{invitation_uuid}"
+}
+```
+### Accept or decline invitations to a list
+
+PUT https://api.getbring.com/rest/invitations/{invitation_uuid} HTTP/2.0
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer
+content-type: application/x-www-form-urlencoded
+content-length: 14
+accept-encoding: gzip
+
+state=DECLINED
