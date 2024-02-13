@@ -807,3 +807,101 @@ authorization: Bearer
 accept-encoding: gzip
 content-length: 0
 ```
+### Signup with an anonymous account
+
+In the Bring app you can start with an anonymous account, no e-mail or password is required but a lot of features like sharing are deactivated. Also only one list can be created (the app creates it automatically)
+
+```
+POST https://api.getbring.com/rest/v2/bringauth/signupanonym HTTP/2.0
+accept: application/json
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-country: DE
+accept-language: de-DE
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+content-length: 0
+accept-encoding: gzip
+
+
+
+HTTP/2.0 201 
+date: 
+content-type: application/json
+location: https://api.getbring.com/rest/v2/bringusers/{user_uuid}
+server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
+vary: Origin,Accept-Encoding
+x-amzn-trace-id: Root=xxx;
+set-cookie: refresh_token=xxxxxxxxxxxxxxxxxxx;Version=1;Comment="auth refresh http only";Domain=;Path=/;Max-Age=1576799999;HttpOnly
+content-length: 1056
+
+{
+  "uuid": "{user_uuid}",
+  "publicUuid": "{public_uuid}",
+  "access_token": "xxxxxxxxxxxxxxxxxxxxxxx",
+  "refresh_token": "xxxxxxxxxxxxxxxxxxxxxx",
+  "token_type": "Bearer",
+  "expires_in": 604799
+}
+```
+
+### Change e-mail address
+change or in case of using an anonymous accounts sets the mail for the account
+
+```
+PUT https://api.getbring.com/rest/v2/bringusers/{user_uuid} HTTP/2.0
+accept: application/json
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer
+content-type: application/x-www-form-urlencoded
+content-length: 27
+accept-encoding: gzip
+
+email={user_mail}
+
+HTTP/2.0 200 
+date: 
+content-type: application/json
+server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
+vary: Origin,Accept-Encoding
+x-amzn-trace-id: Root=xxx;
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: 0
+strict-transport-security: max-age=31536000 ; includeSubDomains
+x-xss-protection: 1; mode=block
+x-frame-options: DENY
+x-content-type-options: nosniff
+set-cookie: refresh_token=xxxxxxxxxxxxxxxxxx;Version=1;Comment="auth refresh http only";Domain=;Path=/;Max-Age=1576799999;HttpOnly
+content-length: 1158
+
+{
+  "uuid": "{user_uuid}",
+  "publicUuid": "{public_uuid}",
+  "email": "{user_mail}",
+  "access_token": "xxxxxxxxxxxxxxxxxxxxxxx",
+  "refresh_token": "xxxxxxxxxxxxxxxxxxxxxx",
+  "token_type": "Bearer",
+  "expires_in": 604799
+}
+
+```
+
+
+
