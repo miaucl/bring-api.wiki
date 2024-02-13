@@ -679,6 +679,7 @@ content-length: 246
 ```
 ### Accept or decline invitations to a list
 
+```
 PUT https://api.getbring.com/rest/invitations/{invitation_uuid} HTTP/2.0
 x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
 x-bring-version: 303480400
@@ -698,3 +699,111 @@ content-length: 14
 accept-encoding: gzip
 
 state=DECLINED
+```
+
+accepting an invitation requires sending the mail of the accepting user and returns as JSON the listUuid of the list which the user is now a member of
+
+```
+PUT https://api.getbring.com/rest/invitations/{invitation_uuid} HTTP/2.0
+accept: application/json
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer
+content-type: application/x-www-form-urlencoded
+content-length: 45
+accept-encoding: gzip
+
+state=ACCEPTED
+email={recipient_mail}
+
+HTTP/2.0 200 
+date: 
+content-type: application/json
+server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
+vary: Origin,Accept-Encoding
+x-amzn-trace-id: Root=xxx;
+content-length: 56
+
+{"bringListUUID":"{list_uuid}"}
+```
+
+### Change password
+
+```
+POST https://api.getbring.com/rest/v2/bringusers/{user_uuid}/password HTTP/2.0
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer
+content-type: application/x-www-form-urlencoded
+content-length: 19
+accept-encoding: gzip
+
+password=**********
+```
+
+### Password forgotten
+
+Sends an e-mail to set a new password
+
+```
+POST https://api.getbring.com/rest/bringusers/passwords HTTP/2.0
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-country: DE
+accept-language: de-DE
+content-type: application/x-www-form-urlencoded
+content-length: 27
+accept-encoding: gzip
+
+email={user_mail}
+```
+
+### Delete Bring Account
+
+Warning: this is permanent and there is no confirmation before deletion (the confirmation happens only in the app)
+
+```
+DELETE https://api.getbring.com/rest/v2/bringusers/{user_uuid} HTTP/2.0
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer
+accept-encoding: gzip
+content-length: 0
+```
