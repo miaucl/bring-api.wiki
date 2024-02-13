@@ -896,8 +896,12 @@ content-length: 1056
 }
 ```
 
-### Change e-mail address
+### Change User details
 change or in case of using an anonymous accounts sets the mail for the account
+Set or change the display name 
+Upload a profile picture
+
+Only include the parameters that should be changed
 
 ```
 PUT https://api.getbring.com/rest/v2/bringusers/{user_uuid} HTTP/2.0
@@ -920,6 +924,8 @@ content-length: 27
 accept-encoding: gzip
 
 email={user_mail}
+name={display_name}
+photo={binary encoded image 400 x 400 px}
 
 HTTP/2.0 200 
 date: 
@@ -949,5 +955,29 @@ content-length: 1158
 
 ```
 
+### Request a verification mail 
+
+Sends an e-mail with a link to confirm the e-mail address
+
+```
+POST https://api.getbring.com/rest/v2/bringusers/{user_uuid}/verificationmail HTTP/2.0
+accept: application/json
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480400
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.3 (ch.publisheria.bring; versionCode:303480400; build:200; android 33) okhttp/4.9.1
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-user-uuid: {user_uuid}
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer
+content-length: 0
+accept-encoding: gzip
+
+```
 
 
