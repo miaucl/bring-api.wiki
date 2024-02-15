@@ -99,3 +99,20 @@
 * Bring App method name: `postNotification`
 * Endpoint: `POST v2/bringnotifications/lists/{listUuid}`
 * Suggested bring-api name: no change
+
+## user settings
+
+* Bring App method name: `getAllUserSettings`
+* Endpoint `GET bringusersettings/{uuid}`
+
+***
+
+* Bring App method name: `putUserListSetting`
+* Endpoint `POST bringusersettings/{uuid}/{listUuid}/{key}`
+
+
+***
+
+
+* Bring App method name: `putUserSetting`
+* Endpoint `POST bringusersettings/{uuid}/{key}`
