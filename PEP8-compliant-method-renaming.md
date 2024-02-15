@@ -19,10 +19,10 @@
 * Suggested bring-api name: `get_list`
 
 ***
-
+* Current method name: `batch_update_list`
 * Bring App method name: `batchUpdateBringList`
 * Endpoint: `PUT v2/bringlists/{listUuid}/items`
-* bring-api name: `batch_update_list` 
+* no rename required 
 
 ## item details
 
@@ -47,15 +47,15 @@
 * Current method name: `login`
 * Bring App method name: `login`
 * Endpoint: `POST v2/bringauth`
-* no change required
+* no rename required
 
 
 ***
 
-* Current method name: `checkemail`
+* Current method name: `does_user_exist`
 * Bring App method name: `doesUserExist`
 * Endpoint: `GET bringusers`
-* Suggested bring-api name: `does_user_exist` (already PEP8 compliant)
+* no rename required
 
 ### Other methods available in App:
 * `magicLogin`
