@@ -24,6 +24,34 @@
 * Endpoint: `PUT v2/bringlists/{listUuid}/items`
 * no rename required 
 
+
+***
+* Current method name: `saveItem`
+* Bring App method name: not available in app, but operation is called to_purchase
+* Endpoint: `PUT v2/bringlists/{listUuid}`
+* Suggested bring-api name: `add_item`
+
+***
+
+* Current method name: `updateItem`
+* Bring App method name: not available in app, but operation is called to_purchase
+* Endpoint: `PUT v2/bringlists/{listUuid}`
+* Suggested bring-api name: `update_item`
+* this method is basically a duplicate of saveItem, maybe remove it
+
+***
+* Current method name: `removeItem`
+* Bring App method name: not available in app, but operation is called remove
+* Endpoint: `PUT v2/bringlists/{listUuid}`
+* Suggested bring-api name: `remove_item`
+
+***
+* Current method name: `completeItem`
+* Bring App method name: not available in app, but operation is called to_recently
+* Endpoint: `PUT v2/bringlists/{listUuid}`
+* Suggested bring-api name: `complete_item`
+
+
 ## item details
 
 * Current method name: `getAllItemDetails`
