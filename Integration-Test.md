@@ -11,7 +11,7 @@ LIST=name_of_a_test_bring_list
 PASSWORD=*******
 ```
 
-For the workflow to run in a PR from a forked repo, [this procedure](https://docs.github.com/en/actions/managing-workflow-runs/approving-workflow-runs-from-public-forks) must take place beforehand. Once approved my a user with write access, the workflows will run and also be able to use the secrets.
+For the workflow to run in a PR from a forked repo, [this procedure](https://docs.github.com/en/actions/managing-workflow-runs/approving-workflow-runs-from-public-forks) must take place beforehand. Once approved by a user with write access, the workflows will run and also be able to use the secrets.
 
 ***
 [Source and inspiration for the workflow](https://michaelheap.com/access-secrets-from-forks/)
