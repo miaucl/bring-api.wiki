@@ -29,7 +29,7 @@
 * Current method name: `saveItem`
 * Bring App method name: not available in app, but operation is called to_purchase
 * Endpoint: `PUT v2/bringlists/{listUuid}`
-* Suggested bring-api name: `add_item`
+* Suggested bring-api name: `save_item`
 
 ***
 
