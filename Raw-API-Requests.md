@@ -138,7 +138,7 @@ content-type: application/json
 server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
 vary: Origin,Accept-Encoding
 x-amzn-trace-id: Root=xxx;
-etag: "-1247720605-gzip"
+etag: 
 cache-control: no-transform
 content-length: 468
 
@@ -194,7 +194,7 @@ content-type: application/json
 server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
 vary: Origin,Accept-Encoding
 x-amzn-trace-id: Root=xxx;
-etag: "1739193834-gzip"
+etag: 
 cache-control: no-transform
 strict-transport-security: max-age=31536000 ; includeSubDomains
 x-xss-protection: 1; mode=block
@@ -269,7 +269,7 @@ content-type: application/json
 server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
 vary: Origin,Accept-Encoding
 x-amzn-trace-id: Root=xxx;
-etag: "1869308102-gzip"
+etag:
 cache-control: no-transform
 content-length: 2796
 
