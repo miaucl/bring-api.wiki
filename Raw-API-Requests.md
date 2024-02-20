@@ -981,3 +981,61 @@ accept-encoding: gzip
 ```
 
 
+### User Account
+
+```
+GET https://api.getbring.com/rest/v2/bringusers/{user_uuid}3 HTTP/2.0
+accept: application/json
+x-bring-api-key: cof4Nc6D8saplXjE3h3HXqHH8m7VU2i1Gs0g85Sp
+x-bring-version: 303480402
+x-bring-client: android
+x-bring-application: bring
+x-bring-client-instance-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-client-timezone: Europe/Berlin
+user-agent: Bring!/4.58.4 (ch.publisheria.bring; versionCode:303480402; build:201; android 33) okhttp/4.9.1
+x-bring-user-uuid: {user_uuid}
+x-bring-user-ad-tracking-enabled: true
+x-bring-user-ad-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx
+x-bring-country: DE
+accept-language: de-DE
+authorization: Bearer
+accept-encoding: gzip
+content-length: 0
+
+
+
+HTTP/2.0 200 
+date: 
+content-type: application/json
+server: Apache/2.4.58 () OpenSSL/1.0.2k-fips
+vary: Origin,Accept-Encoding
+x-amzn-trace-id: Root=xxx;
+etag: "xxx"
+cache-control: no-transform
+strict-transport-security: max-age=31536000 ; includeSubDomains
+x-xss-protection: 1; mode=block
+x-frame-options: DENY
+x-content-type-options: nosniff
+content-length: 489
+
+{
+  "userUuid": "{user_uuid}",
+  "publicUserUuid": "{public_uuid}",
+  "email": "{email}",
+  "emailVerified": true,
+  "name": "{user_name}",
+  "photoPath": "bring/user/portrait/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxx",
+  "userLocale": { "language": "de", "country": "DE" },
+  "premiumConfiguration": {
+    "hasPremium": false,
+    "hideSponsoredProducts": false,
+    "hideSponsoredTemplates": false,
+    "hideSponsoredPosts": false,
+    "hideSponsoredCategories": false,
+    "hideOffersOnMain": false
+  }
+}
+
+```
+
+
